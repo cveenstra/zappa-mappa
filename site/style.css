@@ -407,6 +407,7 @@ body[data-view="home"] .brand { visibility: hidden; }
 }
 @media (max-height: 499px) and (max-width: 799px) {
   .words .key, .words .more { display: none; }
+  .words h1 { font-size: 27px; white-space: nowrap; }
   .bites { --under: 106px; }
   .bite .step.next { flex: 1 1 100%; order: -1; }
   .bite .there { flex: 1 1 auto; }

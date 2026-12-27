@@ -479,7 +479,7 @@ export const EXTRAS = [
   {
     id: 'fourway', name: 'One box, four records', short: 'The sawn-up box',
     ask: 'Why do I own this song twice?',
-    intro: 'In 1977 he wanted to bring out a box of four records called Läther. His old record company said that the music belonged to them, and that was the end of the box. So he went to a radio station, played all of it on the air and told people to tape it. Then the company sold it in slices, three of them with covers he had not chosen.',
+    intro: 'In 1977 he wanted to bring out a box of four records called Läther. His old record company said the music was theirs, and the box was dead. So he played all of it on the radio and told people to tape it. Then the company sold it in slices, three of them with covers he had not chosen.',
     proof: ['p|L%C3%A4ther|record the broadcast', 'p|Zappa_in_New_York|claimed ownership of the material', 'p|Studio_Tan|not approved by Zappa'],
     close: 'So when you meet the same recording on two records here, it is not a mistake. It is a lawsuit.',
     stops: [

@@ -71,8 +71,9 @@ After a change in `site/`, run `npm run stamp`. It tells the offline copy that s
 | `npm test` | Every song is on the record where the map says it is, every claim has a source, every link leads somewhere, the rules hold. |
 | `npm run check:trip` | A robot uses the map like a person: taps, keys, swipes, reload, a second window, no signal. |
 | `npm run check:walk` | Every screen in 18 window sizes: nothing scrolls, nothing is cut off, covered or too small. |
+| `npm run wide` | The same walk with letters a hair wider, as other systems draw them. |
 | `npm run check:breaks` | The checks notice when the map is broken on purpose. |
 
-GitHub runs all of them on each push. If they pass, `main` goes online.
+GitHub runs all of them on each push, except `wide`: its letters are wider anyway. If they pass, `main` goes online.
 
 The fonts are Barlow and Shrikhand, both under the SIL Open Font License (`site/fonts/`).

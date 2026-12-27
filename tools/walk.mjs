@@ -3,6 +3,7 @@
 //   node tools/walk.mjs [--quick] [--only=bite]         all sizes, in four parts at once
 //   node tools/walk.mjs --size=390x844 | --part=1/4      only some of them
 //   node tools/walk.mjs --size=320x568 --pairs=7         instead: every 7th of all pairs of records
+//   node tools/walk.mjs --wide                          letters a hair wider, as other systems draw them: is there room to spare?
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { house, SIZES, nameOf } from './browser.mjs';
@@ -124,6 +125,7 @@ const results = [];
 for (const [n, size] of sizes.entries()) {
   const dark = (n + part) % 2 === 0;
   const { page, context, faults } = await h.open(size, { dark });
+  if (arg('wide') !== null) await page.addStyleTag({ content: `html { letter-spacing: ${arg('wide') || '.2'}px; } button, input { letter-spacing: inherit; }` });
   const { found, looks } = await page.evaluate(inspect, { list: pairs ?? routes, touch: Boolean(size[2]) });
   results.push({ size, bad: [...faults, ...found] });
   console.log(`${nameOf(size)}${dark ? ' dark' : ''}: ${looks.screens} screens, smallest letters ${looks.smallest.toFixed(1)}px, ${found.length + faults.length} problems`);

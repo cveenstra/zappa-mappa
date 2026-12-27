@@ -8,6 +8,7 @@
     "start": "node tools/serve.mjs",
     "test": "node --test test/*.test.mjs",
     "check:walk": "node tools/walk.mjs",
+    "wide": "node tools/walk.mjs --wide",
     "check:trip": "node tools/trip.mjs",
     "check:breaks": "node tools/breaks.mjs",
     "icons": "node tools/icons.mjs",
