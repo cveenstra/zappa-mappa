@@ -1,0 +1,22 @@
+{
+  "name": "zappa-map",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An interactive map of Frank Zappa's conceptual continuity: every album is a stop, every line is an idea he kept coming back to.",
+  "type": "module",
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "test": "node --test test/*.test.mjs",
+    "check:walk": "node tools/walk.mjs",
+    "check:trip": "node tools/trip.mjs",
+    "check:breaks": "node tools/breaks.mjs",
+    "icons": "node tools/icons.mjs",
+    "stamp": "node tools/stamp.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}

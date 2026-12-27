@@ -1,0 +1,17 @@
+{
+  "name": "The Zappa Map",
+  "short_name": "Zappa Map",
+  "description": "Every stop is a record. Every line is an idea he kept coming back to.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#a5e3dc",
+  "theme_color": "#a5e3dc",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

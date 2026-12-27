@@ -1,0 +1,32 @@
+// The first bites, before the first line starts: what this is about, in ten small pieces.
+// `own: true` = it speaks about this map itself, so there is nothing to look up.
+export const FACTS = [
+  { id: 'elephant', title: 'How do you eat an elephant?',
+    text: 'One bite at a time. Frank Zappa put out more than sixty albums while he was alive, and even more have come out since: rock, jazz, rude jokes, orchestra music and guitar, guitar, guitar. Nobody gets through that in one sitting. So here it comes in small pieces. Stop whenever you like: this device remembers your place.',
+    proof: ['p|Frank_Zappa|62 albums released during', 'p|Frank_Zappa|74 released posthumously'] },
+  { id: 'again', title: 'Haven’t I seen that dog before?',
+    text: 'After a while you notice that things come back. A dog, a sofa, a fish, a pair of tweezers. A tune from 1969 turns up in 1992, dressed as chamber music. That is not an accident.',
+    proof: ['b|The_Yellow_Shark|Dog Breath Variations', 'b|Uncle_Meat|The Dog Breath Variations'] },
+  { id: 'name', title: 'He had a name for it',
+    text: 'He called it conceptual continuity. On a record from 1974 a talking dog is asked about his own, and his answer is about a biscuit and an apostrophe. One part of it later named a whole album, The Crux Of The Biscuit. People have been chewing on it ever since.',
+    proof: ['b|Apostrophe__|conceptual continuity', 'b|Apostrophe__|biscuit', 'p|Frank_Zappa|The Crux of the Biscuit'] },
+  { id: 'one', title: 'It is all one thing',
+    text: 'He said that every record, every film, even every interview was a part of one single work. He called that work the Project/Object. By opening this map you have wandered into it.',
+    proof: ['w|Project_Object_concept|part of a larger object'] },
+  { id: 'novel', title: 'Like a character in a novel',
+    text: 'His own comparison: a writer invents a good character. Why should somebody like that be let into only one book? He may walk through a later one whenever he likes. In Zappa’s case it is usually a poodle.',
+    proof: ['w|Project_Object_concept|novelist invents a character', 'w|Project_Object_concept|poodle'] },
+  { id: 'brown', title: 'Like a little brown in every color',
+    text: 'His other comparison: Rembrandt mixed a bit of brown into all his colors. You do not notice the brown. You only notice that the pictures belong together.',
+    proof: ['w|Project_Object_concept|just a little brown'] },
+  { id: 'tapes', title: 'He kept the tapes',
+    text: 'It worked because he recorded so much and threw so little away: concerts, rehearsals, talk in the dressing room. A guitar solo from a hall in Germany could end up inside a song made in Los Angeles. Other tapes waited in the drawer for twenty years.',
+    proof: ['p|Joe%27s_Garage|older live recordings', 'b|You_Can_t_Do_That_On_Stage_Anymore_Vol_5|June 24-25, 1966', 'b|Joe_s_Garage|Eppelheim, Germany'] },
+  { id: 'sure', title: 'How sure is all this?', own: true,
+    text: 'Some of it you can hear for yourself. Some of it patient listeners have written down, with the exact place. And some of it is fans putting two and two together. Every bite says which it is, and where it was looked up.' },
+  { id: 'reason', title: 'And what does it mean?',
+    text: 'He had a motto for that: anything, at any time, in any place, for no reason at all. So there is no secret plan to find. The fun is in meeting an old friend where you did not expect him.',
+    proof: ['w|AAAFNRAA|one of Zappa.s mottoes'] },
+  { id: 'map', title: 'How the map works', own: true,
+    text: 'Every stop is a record, oldest first. Every colored line is something he kept coming back to. A white dot means: here it is again. Each line begins with a question, and we ride it to the end before we change.' }
+];

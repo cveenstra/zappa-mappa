@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Zappa Map</title>
+<meta name="description" content="Frank Zappa's records as a subway map: 62 stops, eight big lines, 39 small ones, good places to get on, and the whole elephant in 457 small bites.">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#a5e3dc">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f3f42">
+<meta property="og:title" content="The Zappa Map">
+<meta property="og:description" content="Every stop is a record. Every line is an idea he kept coming back to.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cveenstra.github.io/zappa-map/">
+<meta property="og:image" content="https://cveenstra.github.io/zappa-map/icons/picture.png">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="fonts/shrikhand-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/barlow-semi-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<header class="bar">
+  <div class="top"><a class="brand" href="#/">The Zappa Map</a><nav class="side" aria-label="More"></nav></div>
+  <nav class="doors" aria-label="Main"></nav>
+</header>
+<main>
+  <section id="map" aria-label="The map"><div class="strip" hidden></div><div class="sheet"></div><nav class="pages" aria-label="Pages of the map" hidden></nav></section>
+  <section id="card" aria-live="polite"><div class="cardhead"></div><div class="cardbody"></div><div class="pager" hidden></div><div class="cardfoot"></div></section>
+  <section id="full" hidden></section>
+</main>
+<noscript><p style="padding:20px">This map is drawn by your browser and needs JavaScript for it.</p></noscript>
+</body>
+</html>
