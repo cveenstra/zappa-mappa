@@ -5,7 +5,7 @@ import { parseRoute, to, doorOf } from './core/route.js';
 import { mapLayout, laneX, spot } from './core/layout.js';
 import { paginate, tallest, isLead, inRows, cutChips } from './core/paging.js';
 import { KEY, readState, writeState, arriveAt, eat, toggleHeard, setTheme, startOver, merge } from './core/state.js';
-import { esc, clamp } from './core/text.js';
+import { NAME, esc, clamp } from './core/text.js';
 import { biteIndex } from './core/bites.js';
 import { MENU } from './data/elephant.js';
 import { viewOf } from './ui/views.js';
@@ -171,7 +171,7 @@ const render = () => {
   if (first.bite) keep(eat(arriveAt(state, first.bite), first.bite));
   const view = { ...(first.bite ? viewOf(route, state, { size }) : first), name: route.kind };
   const title = (view.card ?? view.full).title;
-  document.title = title ? `${title} · The Zappa Map` : 'The Zappa Map';
+  document.title = title ? `${title} · ${NAME}` : NAME;
   document.documentElement.dataset.theme = state.theme;
   document.body.dataset.view = route.kind;
   el.doors.innerHTML = nav(DOORS, doorOf(route));

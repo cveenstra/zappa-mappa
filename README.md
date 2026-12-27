@@ -1,4 +1,4 @@
-# The Zappa Map
+# The Zappa Mappa
 
 **Every stop is a record. Every line is an idea he kept coming back to.**
 

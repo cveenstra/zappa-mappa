@@ -10,7 +10,7 @@ import { GUIDES } from '../site/js/data/guides.js';
 import { FACTS } from '../site/js/data/opening.js';
 import { SONGS } from '../site/js/data/tracks.js';
 import { BITES } from '../site/js/core/bites.js';
-import { count, cap } from '../site/js/core/text.js';
+import { NAME, count, cap } from '../site/js/core/text.js';
 import { stamped, files } from '../tools/stamp.mjs';
 import { icon } from '../tools/icons.mjs';
 
@@ -30,6 +30,14 @@ test('the numbers in the page head and in the README are true', () => {
   const sizes = read('tools/browser.mjs').match(/SIZES = \[([\s\S]*?)\n\];/)[1].match(/\[\d+/g).length;
   assert.ok(md.includes(`${sizes} window sizes`), `README: ${sizes} window sizes`);
   [...md.matchAll(/`npm run ([\w:]+)`/g)].forEach(([, name]) => assert.ok(JSON.parse(read('package.json')).scripts[name], `npm run ${name}`));
+});
+
+test('the map has one name, the same everywhere, and the one before is gone', () => {
+  const html = read('site/index.html'), app = JSON.parse(read('site/manifest.webmanifest'));
+  const said = { 'the tab': /<title>([^<]*)</, 'a shared link': /og:title" content="([^"]*)"/, 'the header': /class="brand"[^>]*>([^<]*)</ };
+  none(Object.entries(said).filter(([, re]) => html.match(re)?.[1] !== NAME).map(([where]) => where), `not called ${NAME}`);
+  assert.deepEqual([app.name, `The ${app.short_name}`, read('README.md').split('\n')[0]], [NAME, NAME, `# ${NAME}`]);
+  none(all.filter(isText).filter((f) => /^(site\/|README)/.test(f) && /zappa map(?!pa)/i.test(read(f))), 'the old name');
 });
 
 test('the opening bites tell true numbers about the map', () => {

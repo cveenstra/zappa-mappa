@@ -4,7 +4,7 @@ import { IDEAS, IDEA, LANES } from '../data/ideas.js';
 import { BOX, OUTLINE, TILES } from '../data/tiles.js';
 import { MENU } from '../data/elephant.js';
 import { BITES, TOTAL, biteIndex, nextOf } from '../core/bites.js';
-import { esc, curly, listen } from '../core/text.js';
+import { NAME, esc, curly, listen } from '../core/text.js';
 import { to } from '../core/route.js';
 import { sign, icon } from './signs.js';
 import { sureTag, lookedUp, ribbon, outside } from './cards.js';
@@ -30,7 +30,7 @@ export const welcome = (state, size) => {
   const go = had && i >= 0 ? `<span class="stack"><b>${line ? `Go on: ${t(line)}` : 'Go on eating'}</b><small>${had} of ${TOTAL} bites eaten</small></span>` : '<span>One bite at a time</span>';
   return {
     title: '', tone: null,
-    html: `<div class="hello">${poster(size)}<div class="words"><h1>The Zappa Map</h1>
+    html: `<div class="hello">${poster(size)}<div class="words"><h1>${NAME}</h1>
 <p class="big">Frank Zappa’s records are full of things that come back: a dog, a sofa, a tune with a new hat on. <span class="more">He called it conceptual continuity. This map shows where they turn up.</span></p>
 <p class="key">Every stop is a record. Every line is an idea he kept.</p>
 <div class="ways"><a class="btn main" href="${i >= 0 && had ? biteHref(BITES[i]) : to('bite')}">${icon.bite}${go}</a><a class="btn" href="${to('start')}">${icon.start}<span>Where do I start?</span></a><a class="btn" href="${to('map')}">${icon.map}<span>Show me the map</span></a></div></div></div>`

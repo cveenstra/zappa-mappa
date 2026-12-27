@@ -84,6 +84,9 @@ const BREAKS = [
   ['two kinds of dark', 'site/style.css', ':root[data-theme="dark"] {\n    color-scheme: dark;', ':root[data-theme="dark"] {', files],
   ['a wrong number in the README', 'README.md', 'in 457 small bites', 'in 456 small bites', files],
   ['a wrong number in the page head', 'site/index.html', '62 stops', '61 stops', files],
+  ['another name in the tab', 'site/index.html', '<title>The Zappa Mappa</title>', '<title>Zappa Mappa</title>', files],
+  ['the old name on the start screen', 'site/js/ui/full.js', '<h1>${NAME}</h1>', `<h1>The ${'Zappa'} Map</h1>`, files],
+  ['the old name under the icon', 'site/manifest.webmanifest', '"short_name": "Zappa Mappa"', '"short_name": "Zappa Map"', files],
   ['an old icon', 'site/icons/icon.svg', '<svg', '<svg ', files],
   ['a path of this computer', 'README.md', 'Then open the address', `${'/Us'}${'ers'}/somebody/map. Then open the address`, files],
   ['British spelling', 'site/js/data/opening.js', 'color', 'colour', files],
@@ -110,7 +113,7 @@ const BREAKS = [
   ['letters too small', 'site/style.css', '.smallline small { font: 500 max(13.5px, calc(14.5 * var(--u)))', '.smallline small { font: 500 max(11px, calc(11 * var(--u)))', walk('390x844', 'songs')],
   ['rows too low for a finger', 'site/style.css', '@media (pointer: coarse)', '@media (pointer: none)', walk('390x844', 'songs')],
   ['no layout for a phone on its side', 'site/style.css', '@media (max-height: 499px)', '@media (max-height: 9px)', walk('667x375', 'line/dogs')],
-  ['the title takes two lines in the smallest window', 'site/style.css', '.words h1 { font-size: 27px; white-space: nowrap; }', '.words h1 { font-size: 32px; }', walk('568x320', '#/')],
+  ['the title takes two lines in the smallest window', 'site/style.css', '.words h1 { font-size: clamp(24px, 4.1vw, 27px); white-space: nowrap; }', '.words h1 { font-size: 32px; }', walk('568x320', '#/')],
   ['long bites run into the buttons', 'site/js/app.js', 'if (!shrink(BIG))', 'if (false)', walk('320x568', 'bite')]
 ];
 

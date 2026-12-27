@@ -1,4 +1,5 @@
 // Small helpers for words. No page, no clock, no storage in this folder: values in, values out.
+export const NAME = 'The Zappa Mappa';
 export const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const NUMBERS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
 export const count = (n) => NUMBERS[n] ?? String(n);
