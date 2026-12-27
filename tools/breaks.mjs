@@ -110,7 +110,7 @@ const BREAKS = [
   ['letters too small', 'site/style.css', '.smallline small { font: 500 max(13.5px, calc(14.5 * var(--u)))', '.smallline small { font: 500 max(11px, calc(11 * var(--u)))', walk('390x844', 'songs')],
   ['rows too low for a finger', 'site/style.css', '@media (pointer: coarse)', '@media (pointer: none)', walk('390x844', 'songs')],
   ['no layout for a phone on its side', 'site/style.css', '@media (max-height: 499px)', '@media (max-height: 9px)', walk('667x375', 'line/dogs')],
-  ['no room for letters a hair wider', 'site/style.css', '.words h1 { font-size: 27px; white-space: nowrap; }', '', [...walk('568x320', '#/'), '--wide']],
+  ['the title takes two lines in the smallest window', 'site/style.css', '.words h1 { font-size: 27px; white-space: nowrap; }', '.words h1 { font-size: 32px; }', walk('568x320', '#/')],
   ['long bites run into the buttons', 'site/js/app.js', 'if (!shrink(BIG))', 'if (false)', walk('320x568', 'bite')]
 ];
 
