@@ -40,6 +40,14 @@ test('the map has one name, the same everywhere, and the one before is gone', ()
   none(all.filter(isText).filter((f) => /^(site\/|README)/.test(f) && /zappa map(?!pa)/i.test(read(f))), 'the old name');
 });
 
+test('the map has one address, and only the saved progress keeps the old word', () => {
+  const html = read('site/index.html'), home = `https://cveenstra.github.io/${JSON.parse(read('package.json')).name}/`;
+  assert.deepEqual(['url', 'image'].map((what) => html.match(new RegExp(`og:${what}" content="([^"]*)"`))?.[1]), [home, `${home}icons/picture.png`]);
+  assert.ok(read('README.md').includes(`**${home}**`), 'README');
+  const old = all.filter(isText).flatMap((f) => read(f).split('\n').filter((line) => /zappa-map(?!pa)/.test(line)).map((line) => `${f}: ${line.trim()}`)).filter((x) => !/^(test|tools)\//.test(x));
+  assert.deepEqual(old.map((x) => x.split(';')[0]), ["site/js/core/state.js: export const KEY = 'zappa-map.v1'"]);
+});
+
 test('the opening bites tell true numbers about the map', () => {
   const own = FACTS.filter((f) => f.own).map((f) => f.text).join(' ');
   const numbers = [...own.matchAll(/\b\d{2,}\b/g)].map((m) => Number(m[0])).filter((n) => n < 1900);

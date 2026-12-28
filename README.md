@@ -2,7 +2,7 @@
 
 **Every stop is a record. Every line is an idea he kept coming back to.**
 
-Open it: **https://cveenstra.github.io/zappa-map/**
+Open it: **https://cveenstra.github.io/zappa-mappa/**
 
 ![The map: eight colored lines run past 62 records](docs/map.png)
 

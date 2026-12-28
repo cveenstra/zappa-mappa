@@ -51,7 +51,7 @@ test('every link inside leads to a real view, every link outside is https and op
   const inside = new Set(pages.flatMap(({ view }) => links(all(view)).filter((h) => h.startsWith('#'))));
   none([...inside].filter((h) => { const v = viewOf(parseRoute(h), FRESH, {}); return parseRoute(h).kind === 'home' ? h !== '#/' : v.go && h !== '#/bite'; }));
   const outside = [...new Set(pages.flatMap(({ view }) => links(all(view)).filter((h) => !h.startsWith('#'))))];
-  none(outside.filter((h) => !/^https:\/\/(www\.donlope\.net|wiki\.killuglyradio\.com|en\.wikipedia\.org|www\.youtube\.com|piko\.com\.au|github\.com\/cveenstra\/zappa-map)/.test(h) && !GUIDES.some((g) => g.url === h)));
+  none(outside.filter((h) => !/^https:\/\/(www\.donlope\.net|wiki\.killuglyradio\.com|en\.wikipedia\.org|www\.youtube\.com|piko\.com\.au|github\.com\/cveenstra\/zappa-mappa)/.test(h) && !GUIDES.some((g) => g.url === h)));
   none(outside.filter((h) => !URL.canParse(h) || /\s/.test(h)));
   none(pages.flatMap(({ p, view }) => (all(view).match(/<a [^>]*href="https:[^>]*>/g) ?? []).filter((a) => !a.includes('target="_blank"') || !a.includes('rel="noopener"')).map(() => p)));
   none(pages.filter(({ view }) => /<(img|script|iframe|link|style)\b|\bon\w+="|javascript:/i.test(all(view))).map(({ p }) => p));

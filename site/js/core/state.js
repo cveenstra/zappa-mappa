@@ -2,7 +2,7 @@
 import { ALBUM } from '../data/albums.js';
 import { isBite, BITES } from './bites.js';
 
-export const KEY = 'zappa-map.v1';
+export const KEY = 'zappa-map.v1';        // from before the map had its name: with another word here everybody would lose the bites they have eaten
 export const FRESH = Object.freeze({ v: 1, at: null, had: [], heard: [], theme: 'auto' });
 const list = (x) => (Array.isArray(x) ? [...new Set(x.filter((s) => typeof s === 'string'))] : []);
 

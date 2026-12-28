@@ -87,6 +87,8 @@ const BREAKS = [
   ['another name in the tab', 'site/index.html', '<title>The Zappa Mappa</title>', '<title>Zappa Mappa</title>', files],
   ['the old name on the start screen', 'site/js/ui/full.js', '<h1>${NAME}</h1>', `<h1>The ${'Zappa'} Map</h1>`, files],
   ['the old name under the icon', 'site/manifest.webmanifest', '"short_name": "Zappa Mappa"', '"short_name": "Zappa Map"', files],
+  ['progress is looked for under a new word', 'site/js/core/state.js', "KEY = 'zappa-map.v1'", "KEY = 'zappa-mappa.v1'", files],
+  ['shared links lead to the old address', 'site/index.html', 'og:url" content="https://cveenstra.github.io/zappa-mappa/', 'og:url" content="https://cveenstra.github.io/zappa-map/', files],
   ['an old icon', 'site/icons/icon.svg', '<svg', '<svg ', files],
   ['a path of this computer', 'README.md', 'Then open the address', `${'/Us'}${'ers'}/somebody/map. Then open the address`, files],
   ['British spelling', 'site/js/data/opening.js', 'color', 'colour', files],
@@ -133,7 +135,7 @@ const run = (dir, args) => new Promise((done) => {
 });
 const copies = [];
 const copy = () => {
-  const dir = mkdtempSync(join(tmpdir(), 'zappa-map-'));
+  const dir = mkdtempSync(join(tmpdir(), 'zappa-mappa-'));
   copies.push(dir);
   cpSync(ROOT, dir, { recursive: true, filter: (from) => !/\/(node_modules|\.git|\.sources-path)(\/|$)/.test(from.slice(ROOT.length - 1)) });
   symlinkSync(join(ROOT, 'node_modules'), join(dir, 'node_modules'));
